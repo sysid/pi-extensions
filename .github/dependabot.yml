@@ -1,0 +1,21 @@
+# Docs: https://docs.github.com/en/code-security/dependabot
+
+version: 2
+
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    allow:
+      - dependency-type: "all"
+    # One pull request for all updates: the build then tests them together.
+    groups:
+      npm:
+        patterns: ["*"]
+      npm-security:
+        applies-to: "security-updates"
+        patterns: ["*"]
+    commit-message:
+      prefix: ":arrow_up:"
+    open-pull-requests-limit: 5
